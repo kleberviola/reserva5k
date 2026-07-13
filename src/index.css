@@ -1,0 +1,298 @@
+:root {
+  --bg-color: #F4F5F6;
+  --card-bg: #FFFFFF;
+  --primary-color: #C4FF00; /* Verde limão ácido vibrante da referência */
+  --primary-color-hover: #b5eb00;
+  --text-dark: #000000; /* Preto puro */
+  --text-light: #FFFFFF; /* Branco puro */
+  --text-muted: #686A70; /* Cinza médio */
+  
+  --circle-inactive: #E4E6EB; /* Cinza claro suave */
+  --circle-inactive-text: #000000;
+  --circle-active: #C4FF00; /* Verde limão quando ativo */
+  --circle-active-text: #000000;
+  
+  --panel-dark-bg: #0B0C0E; /* Preto profundo para o painel de progresso, estilo lumin card */
+  --border-color: #E4E6EB;
+  --font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  --transition-speed: 0.3s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: var(--font-family);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 24px;
+}
+
+#root {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 850px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.app-container {
+  display: grid;
+  grid-template-columns: 1fr 450px;
+  gap: 40px;
+  width: 100%;
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  #root {
+    min-height: auto;
+  }
+}
+
+/* Header */
+.app-header {
+  margin-bottom: 24px;
+}
+
+.app-title {
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  display: inline-block;
+  position: relative;
+}
+
+.app-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 8px;
+  background-color: var(--primary-color);
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+/* Left Grid Section */
+.grid-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 14px;
+  background: var(--card-bg);
+  padding: 32px;
+  border-radius: 28px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+
+@media (max-width: 768px) {
+  .numbers-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    padding: 20px;
+  }
+}
+
+/* Number Circle */
+.number-circle {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.number-circle.inactive {
+  background-color: var(--circle-inactive);
+  color: var(--circle-inactive-text);
+}
+
+.number-circle.active {
+  background-color: var(--circle-active);
+  color: var(--circle-active-text);
+  box-shadow: 0 4px 14px rgba(196, 255, 0, 0.4);
+}
+
+/* Right Panel (Progress & Balance in Dark Mode like top lumin cards) */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--panel-dark-bg);
+  color: var(--text-light);
+  padding: 48px;
+  border-radius: 28px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 24px;
+  min-height: 680px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 1200px) {
+  .right-panel {
+    min-height: auto;
+    position: relative;
+    top: 0;
+    padding: 36px;
+  }
+}
+
+.progress-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-light);
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+/* Circular Progress Chart */
+.chart-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.chart-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.chart-bg-circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 26px;
+}
+
+.chart-progress-circle {
+  fill: none;
+  stroke: var(--primary-color);
+  stroke-width: 26px;
+  stroke-linecap: round;
+}
+
+/* Central Info inside Circle */
+.chart-inner-text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.percentage-val {
+  font-size: 68px;
+  font-weight: 800;
+  color: var(--primary-color);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.percentage-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+/* Balance Display - Lime Green pill with black text */
+.balance-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.balance-pill {
+  background-color: var(--primary-color);
+  color: var(--text-dark);
+  border-radius: 9999px;
+  padding: 18px 48px;
+  font-size: 38px;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(196, 255, 0, 0.25);
+  letter-spacing: -0.02em;
+  min-width: 280px;
+}
+
+.meta-info {
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-light);
+  opacity: 0.7;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.meta-highlight {
+  color: var(--primary-color);
+  font-weight: 800;
+}
+
+/* Reset button premium styling */
+.btn-reset {
+  margin-top: 28px;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-light);
+  padding: 10px 22px;
+  border-radius: 9999px;
+  font-family: var(--font-family);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-reset:hover {
+  background-color: var(--text-light);
+  color: var(--text-dark);
+  border-color: var(--text-light);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
